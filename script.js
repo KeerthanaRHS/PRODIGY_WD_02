@@ -1,45 +1,52 @@
 let startTime = 0
-let elapsedTime = 0
-let timerInterval = null
+let elapsed = 0
+let interval = null
 
-const display = document.getElementById("display")
+const hr = document.getElementById("hr")
+const min = document.getElementById("min")
+const sec = document.getElementById("sec")
+const ms = document.getElementById("ms")
+
 const startBtn = document.getElementById("start")
 const pauseBtn = document.getElementById("pause")
 const resetBtn = document.getElementById("reset")
-const laps = document.getElementById("laps")
 
-function updateDisplay(time) {
-    const hours = Math.floor(time / 3600000)
-    const minutes = Math.floor((time % 3600000) / 60000)
-    const seconds = Math.floor((time % 60000) / 1000)
+function format(value, digits = 2) {
+    return String(value).padStart(digits, "0")
+}
 
-    display.textContent =
-        String(hours).padStart(2, "0") + ":" +
-        String(minutes).padStart(2, "0") + ":" +
-        String(seconds).padStart(2, "0")
+function update() {
+    elapsed = Date.now() - startTime
+    hr.textContent = format(Math.floor(elapsed / 3600000))
+    min.textContent = format(Math.floor((elapsed % 3600000) / 60000))
+    sec.textContent = format(Math.floor((elapsed % 60000) / 1000))
+    ms.textContent = format(Math.floor((elapsed % 1000) / 10))
+}
+
+function activate(btn) {
+    startBtn.classList.remove("active")
+    pauseBtn.classList.remove("active")
+    resetBtn.classList.remove("active")
+    btn.classList.add("active")
 }
 
 startBtn.onclick = () => {
-    if (timerInterval) return
-    startTime = Date.now() - elapsedTime
-    timerInterval = setInterval(() => {
-        elapsedTime = Date.now() - startTime
-        updateDisplay(elapsedTime)
-    }, 1000)
+    if (interval) return
+    startTime = Date.now() - elapsed
+    interval = setInterval(update, 10)
+    activate(startBtn)
 }
 
 pauseBtn.onclick = () => {
-    clearInterval(timerInterval)
-    timerInterval = null
-    const li = document.createElement("li")
-    li.textContent = display.textContent
-    laps.appendChild(li)
+    clearInterval(interval)
+    interval = null
+    activate(pauseBtn)
 }
 
 resetBtn.onclick = () => {
-    clearInterval(timerInterval)
-    timerInterval = null
-    elapsedTime = 0
-    display.textContent = "00:00:00"
-    laps.innerHTML = ""
+    clearInterval(interval)
+    interval = null
+    elapsed = 0
+    hr.textContent = min.textContent = sec.textContent = ms.textContent = "00"
+    activate(resetBtn)
 }

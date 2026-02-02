@@ -2,20 +2,31 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Stopwatch Web Application</title>
+    <title>Stopwatch</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="app">
-        <h1>Stopwatch</h1>
-        <div id="display">00:00:00</div>
-        <div class="buttons">
+    <div class="stopwatch">
+        <div class="time">
+            <span id="hr">00</span><span class="colon">:</span>
+            <span id="min">00</span><span class="colon">:</span>
+            <span id="sec">00</span><span class="dot">.</span>
+            <span id="ms">00</span>
+        </div>
+
+        <div class="labels">
+            <span>hr</span>
+            <span>min</span>
+            <span>sec</span>
+        </div>
+
+        <div class="controls">
             <button id="start">Start</button>
             <button id="pause">Pause</button>
             <button id="reset">Reset</button>
         </div>
-        <ul id="laps"></ul>
     </div>
+
     <script src="script.js"></script>
 </body>
 </html>
